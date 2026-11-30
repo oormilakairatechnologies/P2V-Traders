@@ -171,7 +171,7 @@ export default function ContactPage() {
             )}
 
             <form onSubmit={handleWhatsAppSend}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1.25rem', marginBottom: '1.25rem' }}>
                 <div>
                   <label htmlFor="name" className="ivory-input-label">
                     Your Name / Business Name <span style={{ color: '#DC2626' }}>*</span>
