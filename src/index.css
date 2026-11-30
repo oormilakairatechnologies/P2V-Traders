@@ -1,0 +1,273 @@
+/* ==========================================================================
+   P2V TRADERS - CORPORATE COMMERCIAL TRADING DESIGN SYSTEM
+   Strict Theme Palette:
+   1. Midnight Navy:   #080D24
+   2. Celebration Gold: #FFC247
+   3. Deep Violet:     #28184C
+   White permitted ONLY for neutral text and readability.
+   ========================================================================== */
+
+:root {
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* 1. Midnight Navy Palette */
+  --midnight-navy: #080D24;
+  --midnight-navy-dark: #050817;
+  --midnight-navy-elevated: #0E1436;
+  --midnight-navy-card: #0A102E;
+  --midnight-border: rgba(255, 194, 71, 0.18);
+
+  /* 2. Celebration Gold Palette */
+  --celebration-gold: #FFC247;
+  --celebration-gold-hover: #F5B331;
+  --celebration-gold-active: #E09E1E;
+  --celebration-gold-light: rgba(255, 194, 71, 0.12);
+  --celebration-gold-border: rgba(255, 194, 71, 0.4);
+  --celebration-gold-glow: rgba(255, 194, 71, 0.35);
+
+  /* 3. Deep Violet Palette (from user provided swatch) */
+  --royal-purple: #28184C;
+  --royal-purple-hover: #38236B;
+  --royal-purple-dark: #1D1137;
+  --royal-purple-surface: rgba(40, 24, 76, 0.22);
+  --royal-purple-border: rgba(40, 24, 76, 0.5);
+  --royal-purple-glow: rgba(40, 24, 76, 0.4);
+
+  /* 4. Ivory White Palette for Content-Heavy Pages */
+  --ivory-white: #FFFFF0;
+  --ivory-surface: #FDFDF7;
+  --ivory-card: #FFFFFF;
+  --ivory-border: #E5E1D5;
+  --ivory-divider: #DCD8CB;
+  --text-on-ivory: #1A202C;
+  --text-on-ivory-heading: #080D24;
+  --text-on-ivory-muted: #4A5568;
+
+  /* Allowed Neutral White / Light Text for Readability */
+  --text-white: #FFFFFF;
+  --text-neutral-light: #F1F5F9;
+  --text-neutral-muted: #94A3B8;
+  --text-dark: #080D24;
+
+  /* Shadows */
+  --shadow-gold: 0 4px 20px rgba(255, 194, 71, 0.28);
+  --shadow-purple: 0 8px 30px rgba(40, 24, 76, 0.35);
+  --shadow-card: 0 10px 30px -5px rgba(5, 8, 23, 0.8), 0 0 0 1px rgba(40, 24, 76, 0.25);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-neutral-light);
+  background-color: var(--midnight-navy);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-white);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--text-neutral-muted);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Full-Width Fluid Container System */
+.container {
+  width: 94%;
+  max-width: 1760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 2.5vw, 2.5rem);
+  padding-right: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+.section-wrapper {
+  padding-top: clamp(4rem, 5.5vw, 6.5rem);
+  padding-bottom: clamp(4rem, 5.5vw, 6.5rem);
+  width: 100%;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+}
+
+.section-header {
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto clamp(2.5rem, 4vw, 3.75rem) auto;
+}
+
+/* Luxury Section Badges */
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.1rem;
+  background-color: var(--royal-purple-surface);
+  color: var(--celebration-gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--celebration-gold-border);
+  box-shadow: 0 0 15px rgba(255, 194, 71, 0.15);
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 3vw, 3.2rem);
+  color: var(--text-white);
+  margin-bottom: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.section-title .text-gold {
+  color: var(--celebration-gold);
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  color: var(--text-neutral-muted);
+  line-height: 1.7;
+}
+
+/* Luxury Theme Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.75rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Celebration Gold Button (Primary) */
+.btn-primary,
+.btn-gold {
+  background: linear-gradient(135deg, var(--celebration-gold) 0%, #E5AC36 100%);
+  color: var(--midnight-navy);
+  box-shadow: var(--shadow-gold);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:hover,
+.btn-gold:hover {
+  background: linear-gradient(135deg, #FFCE66 0%, var(--celebration-gold) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 194, 71, 0.45);
+  color: var(--midnight-navy);
+}
+
+/* Deep Violet Button (Secondary) */
+.btn-secondary {
+  background: linear-gradient(135deg, var(--royal-purple) 0%, #1D1137 100%);
+  color: var(--text-white);
+  border: 1px solid var(--celebration-gold-border);
+  box-shadow: 0 4px 15px rgba(40, 24, 76, 0.3);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #38236B 0%, var(--royal-purple) 100%);
+  border-color: var(--celebration-gold);
+  transform: translateY(-2px);
+  color: var(--celebration-gold);
+  box-shadow: 0 6px 20px rgba(40, 24, 76, 0.5);
+}
+
+/* Outline Gold Button */
+.btn-outline-gold {
+  background: rgba(8, 13, 36, 0.6);
+  color: var(--celebration-gold);
+  border: 1.5px solid var(--celebration-gold);
+  backdrop-filter: blur(8px);
+}
+
+.btn-outline-gold:hover {
+  background: var(--celebration-gold);
+  color: var(--midnight-navy);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Accessibility focus styles */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--celebration-gold);
+  outline-offset: 2px;
+}
